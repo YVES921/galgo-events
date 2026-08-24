@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GALGO</title></head>
+<body>
+<div id="galgo-loading" style="font-family:Arial,sans-serif;text-align:center;margin-top:20vh">Loading GALGO…</div>
+<script>
+(async()=>{
+ try {
+  const names=['site_part_1.txt', 'site_part_2.txt', 'site_part_3.txt', 'site_part_4.txt', 'site_part_5.txt', 'site_part_6.txt', 'site_part_7.txt', 'site_part_8.txt', 'site_part_9.txt', 'site_part_10.txt', 'site_part_11.txt', 'site_part_12.txt', 'site_part_13.txt', 'site_part_14.txt'];
+  const parts=await Promise.all(names.map(n=>fetch(n).then(r=>{if(!r.ok)throw Error(n);return r.text()})));
+  document.open();document.write(atob(parts.join('')));document.close();
+ } catch(e) {
+  document.body.innerHTML='<p style="font-family:Arial;text-align:center;margin-top:20vh">Unable to load GALGO.</p>';
+  console.error(e);
+ }
+})();
+</script>
+</body></html>
